@@ -29,9 +29,9 @@ export default function App() {
   const [storedLang, setStoredLang] = useState<LanguageCode | null>(
     readStoredLanguage,
   );
-  const [languageModalOpen, setLanguageModalOpen] = useState<boolean>(
-    () => readStoredLanguage() === null,
-  );
+  // Always ask user to choose language on every fresh landing/page load
+  const [languageModalOpen, setLanguageModalOpen] = useState<boolean>(true);
+  const [hasChosenThisVisit, setHasChosenThisVisit] = useState<boolean>(false);
   const [activePage, setActivePage] = useState<PageId>('home');
   const [facilityFilter, setFacilityFilter] =
     useState<SpecialtyCategory>('all');
@@ -44,6 +44,7 @@ export default function App() {
 
   const handleSelectLanguage = useCallback((lang: LanguageCode) => {
     setStoredLang(lang);
+    setHasChosenThisVisit(true);
     setLanguageModalOpen(false);
     try {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
@@ -116,7 +117,9 @@ export default function App() {
         isOpen={languageModalOpen}
         currentLanguage={storedLang}
         onSelect={handleSelectLanguage}
-        onClose={storedLang ? () => setLanguageModalOpen(false) : undefined}
+        onClose={
+          hasChosenThisVisit ? () => setLanguageModalOpen(false) : undefined
+        }
       />
     </div>
   );

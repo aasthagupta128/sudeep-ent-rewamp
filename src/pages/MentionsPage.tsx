@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Award, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import MentionImage from '../components/MentionImage';
 import {
   MENTION_MILESTONES,
@@ -66,17 +66,18 @@ export default function MentionsPage({ language }: MentionsPageProps) {
   return (
     <div>
       {/* HEADER */}
-      <section className="border-b border-slate-200 bg-white py-16 lg:py-20">
+      <section className="border-b border-slate-200 bg-white py-14 lg:py-18">
         <div className="mx-auto max-w-[1220px] px-6">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-wide text-teal-clinical">
-                {m.kicker}
+              <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-medical">
+                <Award className="h-4 w-4" aria-hidden="true" />
+                <span>{m.kicker}</span>
               </p>
-              <h1 className="mt-3 font-display text-[clamp(2.1rem,3.8vw,3.25rem)] font-extrabold leading-[1.15] tracking-tight text-navy">
+              <h1 className="mt-3 font-display text-[clamp(2.1rem,3.8vw,3.2rem)] font-extrabold leading-[1.15] tracking-tight text-navy">
                 {m.heading}
               </h1>
-              <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-slate-700 sm:text-lg">
                 {m.subtitle}
               </p>
             </div>
@@ -84,7 +85,7 @@ export default function MentionsPage({ language }: MentionsPageProps) {
             <div
               role="tablist"
               aria-label={m.heading}
-              className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1"
+              className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-sky-wash p-1.5"
             >
               {filterTabs.map((tab) => {
                 const count =
@@ -100,10 +101,10 @@ export default function MentionsPage({ language }: MentionsPageProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(tab.id)}
-                    className={`rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 sm:text-sm ${
+                    className={`rounded-xl px-3.5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150 sm:text-sm ${
                       active
-                        ? 'bg-white text-navy shadow-sm'
-                        : 'text-slate-600 hover:text-navy'
+                        ? 'bg-white text-medical shadow-sm'
+                        : 'text-slate-600 hover:text-medical'
                     }`}
                   >
                     {tab.label} ({count})
@@ -126,7 +127,7 @@ export default function MentionsPage({ language }: MentionsPageProps) {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition-colors duration-150 hover:border-teal-clinical"
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-sky-border bg-white text-left shadow-sm transition-colors duration-150 hover:border-medical"
                 >
                   <MentionImage
                     src={item.image}
@@ -139,24 +140,24 @@ export default function MentionsPage({ language }: MentionsPageProps) {
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-baseline justify-between gap-4">
-                      <span className="text-xs font-semibold text-teal-clinical tabular-nums">
+                      <span className="text-xs font-semibold text-medical tabular-nums">
                         {item.index}.
                       </span>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-slate-600">
                         {copy.categoryLabel}
                       </span>
                     </div>
 
-                    <h2 className="mt-3 font-display text-lg font-bold leading-snug text-navy transition-colors group-hover:text-teal-clinical">
+                    <h2 className="mt-3 font-display text-lg font-bold leading-snug text-navy transition-colors group-hover:text-medical">
                       {copy.title}
                     </h2>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
                       {copy.description}
                     </p>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                    <div className="mt-5 flex items-center justify-between border-t border-sky-wash pt-4 text-xs text-slate-600">
                       <span>{copy.location ?? TRANSLATIONS[language].brandFull}</span>
-                      <span className="font-semibold text-navy group-hover:text-teal-clinical">
+                      <span className="font-bold text-medical">
                         {copy.highlight
                           ? `${copy.highlight} · ${m.viewLabel}`
                           : m.viewLabel}
@@ -181,7 +182,7 @@ export default function MentionsPage({ language }: MentionsPageProps) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-sky-border bg-white shadow-2xl"
           >
             <div className="relative">
               <MentionImage
@@ -197,15 +198,15 @@ export default function MentionsPage({ language }: MentionsPageProps) {
                 type="button"
                 aria-label={m.closeModal}
                 onClick={closeModal}
-                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-navy shadow-md transition-colors hover:bg-white hover:text-teal-clinical"
+                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-navy shadow-md transition-colors hover:bg-white hover:text-medical"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             <div className="p-6 sm:p-8">
-              <p className="text-xs font-medium text-slate-500">
-                <span className="font-semibold text-teal-clinical tabular-nums">
+              <p className="text-xs font-medium text-slate-600">
+                <span className="font-semibold text-medical tabular-nums">
                   {activeItem.index}
                 </span>{' '}
                 · {activeCopy.categoryLabel}
@@ -218,33 +219,33 @@ export default function MentionsPage({ language }: MentionsPageProps) {
               >
                 {activeCopy.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
                 {activeCopy.description}
               </p>
               {activeCopy.location && (
-                <p className="mt-3 text-xs font-medium text-slate-500">
+                <p className="mt-3 text-xs font-medium text-slate-600">
                   {m.locationLabel} · {activeCopy.location}
                 </p>
               )}
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-5">
+              <div className="mt-6 flex items-center justify-between border-t border-sky-wash pt-5">
                 <button
                   type="button"
                   onClick={showPrev}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-semibold text-navy transition-colors hover:bg-slate-50"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-sky-border bg-sky-tint px-4 py-2 text-sm font-bold text-navy transition-colors hover:border-medical"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   <span>{m.previous}</span>
                 </button>
 
-                <span className="text-xs font-medium text-slate-500 tabular-nums">
+                <span className="text-xs font-semibold text-slate-600 tabular-nums">
                   {activeIndex + 1} / {visibleItems.length}
                 </span>
 
                 <button
                   type="button"
                   onClick={showNext}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-semibold text-navy transition-colors hover:bg-slate-50"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-sky-border bg-sky-tint px-4 py-2 text-sm font-bold text-navy transition-colors hover:border-medical"
                 >
                   <span>{m.next}</span>
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />

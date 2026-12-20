@@ -5,8 +5,16 @@
   --font-sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --color-navy: #0a2540;
   --color-navy-soft: #123456;
+  --color-medical: #0e7490;
+  --color-medical-dark: #0a586d;
+  --color-sky-wash: #f1f5f9;
+  --color-sky-tint: #f8fafc;
+  --color-sky-border: #e2e8f0;
   --color-teal-clinical: #0e7490;
   --color-teal-bright: #0891b2;
+  --color-healing: #0a2540;
+  --color-healing-hover: #123456;
+  --color-healing-soft: #f1f5f9;
   --color-crimson: #b91c1c;
   --color-crimson-hover: #991b1b;
   --color-canvas: #fafbfc;

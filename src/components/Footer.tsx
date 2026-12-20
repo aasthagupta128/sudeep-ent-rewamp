@@ -1,4 +1,4 @@
-import { Globe, Phone } from 'lucide-react';
+import { Clock, Cross, Globe, MapPin, Phone } from 'lucide-react';
 import {
   CENTER_LOCATIONS,
   HOSPITAL_CONTACT,
@@ -25,35 +25,41 @@ export default function Footer({
 
   return (
     <footer className="bg-navy text-slate-300">
-      <div className="mx-auto max-w-[1220px] px-6 py-16">
-        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-12 md:grid-cols-12">
+      <div className="mx-auto max-w-[1220px] px-6 py-14">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-4">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="font-display text-2xl font-extrabold tracking-tight text-white transition-opacity hover:opacity-85"
+              className="inline-flex items-center gap-2.5 font-display text-2xl font-extrabold tracking-tight text-white transition-opacity hover:opacity-85"
             >
-              {t.brandFull}
+              <span
+                aria-hidden="true"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-teal-bright"
+              >
+                <Cross className="h-4 w-4 fill-current" />
+              </span>
+              <span>{t.brandFull}</span>
             </button>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {t.footer.tagline}
             </p>
             <a
               href={HOSPITAL_CONTACT.phoneHref}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-white/10 tabular-nums"
+              className="mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-colors duration-150 hover:bg-white/10 tabular-nums"
             >
-              <Phone className="h-4 w-4 text-sky-300" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-teal-bright" aria-hidden="true" />
               <span>{HOSPITAL_CONTACT.phoneDisplay}</span>
             </a>
           </div>
 
           {/* Navigation Mirror */}
           <div className="md:col-span-3">
-            <h3 className="font-display text-sm font-semibold tracking-wide text-white">
+            <h3 className="font-display text-sm font-bold tracking-wide text-white">
               {t.footer.hospitalHeading}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-4 space-y-3 text-sm font-medium">
               <li>
                 <button
                   type="button"
@@ -95,7 +101,7 @@ export default function Footer({
 
           {/* Centers Summary */}
           <div className="md:col-span-5">
-            <h3 className="font-display text-sm font-semibold tracking-wide text-white">
+            <h3 className="font-display text-sm font-bold tracking-wide text-white">
               {t.footer.centersHeading}
             </h3>
             <ul className="mt-4 space-y-4 text-sm">
@@ -104,16 +110,20 @@ export default function Footer({
                 return (
                   <li
                     key={center.id}
-                    className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between"
+                    className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
                   >
-                    <span className="font-semibold text-white">
-                      {loc.city}{' '}
-                      <span className="font-normal text-slate-400">
-                        · {loc.area}
+                    <span className="inline-flex items-center gap-2 font-semibold text-white">
+                      <MapPin className="h-4 w-4 text-teal-bright shrink-0" aria-hidden="true" />
+                      <span>
+                        {loc.city}{' '}
+                        <span className="font-normal text-slate-400">
+                          · {loc.area}
+                        </span>
                       </span>
                     </span>
-                    <span className="text-slate-300 tabular-nums whitespace-nowrap">
-                      {center.timings}
+                    <span className="inline-flex items-center gap-1.5 pl-6 text-slate-300 tabular-nums whitespace-nowrap sm:pl-0">
+                      <Clock className="h-3.5 w-3.5 text-teal-bright shrink-0" aria-hidden="true" />
+                      <span>{center.timings}</span>
                     </span>
                   </li>
                 );
@@ -129,8 +139,8 @@ export default function Footer({
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-slate-400">
-              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-slate-400">
+              <Globe className="h-3.5 w-3.5 text-teal-bright" aria-hidden="true" />
               <span>{t.footer.languageLabel}:</span>
             </span>
             {LANGUAGE_OPTIONS.map((opt) => (

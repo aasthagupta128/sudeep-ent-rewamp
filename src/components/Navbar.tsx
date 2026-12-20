@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Globe, Menu, Phone, X } from 'lucide-react';
+import { Cross, Globe, Menu, Phone, X } from 'lucide-react';
 import { HOSPITAL_CONTACT, PageId } from '../data/hospitalData';
 import {
   LANGUAGE_OPTIONS,
@@ -37,15 +37,21 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 h-16 w-full border-b border-slate-200/90 bg-white/92 backdrop-blur-md">
+    <header className="sticky top-0 z-50 h-16 w-full border-b border-sky-border bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1220px] items-center justify-between gap-8 px-6">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Medical cross emblem + single-line wordmark */}
         <button
           type="button"
           onClick={() => handleLinkClick('home')}
-          className="font-display text-xl font-extrabold tracking-tight text-navy whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-80"
+          className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-navy whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-85"
         >
-          {t.brandShort}
+          <span
+            aria-hidden="true"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-wash text-medical"
+          >
+            <Cross className="h-4 w-4 fill-current" />
+          </span>
+          <span>{t.brandShort}</span>
         </button>
 
         {/* Zone 2: 5 concise single-line navigation links */}
@@ -62,15 +68,15 @@ export default function Navbar({
                 onClick={() => handleLinkClick(item.page, item.hash)}
                 className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
-                    ? 'text-navy font-semibold'
-                    : 'text-slate-600 hover:text-navy'
+                    ? 'text-medical font-bold'
+                    : 'text-slate-600 hover:text-medical'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-teal-clinical"
+                    className="absolute inset-x-0 -bottom-[21px] h-[2.5px] rounded-full bg-medical"
                   />
                 )}
               </button>
@@ -78,13 +84,13 @@ export default function Navbar({
           })}
         </nav>
 
-        {/* Zone 3: Single primary action */}
+        {/* Zone 3: Universally clear healing green Call button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={HOSPITAL_CONTACT.phoneHref}
-            className="hidden md:inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-navy-soft"
+            className="hidden md:inline-flex items-center gap-2 rounded-xl bg-healing px-4 py-2 text-sm font-bold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-healing-hover"
           >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+            <Phone className="h-4 w-4" aria-hidden="true" />
             <span>{t.nav.bookCall}</span>
           </a>
 
@@ -93,7 +99,7 @@ export default function Navbar({
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-navy transition-colors duration-150 hover:bg-slate-50 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-border bg-sky-tint text-medical transition-colors duration-150 hover:bg-sky-wash md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -106,7 +112,7 @@ export default function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-b border-slate-200 bg-white px-6 py-5 shadow-lg md:hidden">
+        <div className="border-b border-sky-border bg-white px-6 py-5 shadow-lg md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {navItems.map((item) => {
               const isActive = !item.hash && activePage === item.page;
@@ -115,9 +121,9 @@ export default function Navbar({
                   key={item.page + (item.hash ?? '')}
                   type="button"
                   onClick={() => handleLinkClick(item.page, item.hash)}
-                  className={`flex min-h-[44px] items-center justify-between border-b border-slate-100 py-2.5 text-left text-base font-medium transition-colors ${
+                  className={`flex min-h-[48px] items-center justify-between border-b border-sky-wash py-2.5 text-left text-base font-medium transition-colors ${
                     isActive
-                      ? 'text-teal-clinical font-semibold'
+                      ? 'text-medical font-bold'
                       : 'text-slate-700'
                   }`}
                 >
@@ -127,12 +133,12 @@ export default function Navbar({
             })}
 
             {/* Mobile Language Switcher */}
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 py-3">
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500">
-                <Globe className="h-4 w-4" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-2 border-b border-sky-wash py-3.5">
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600">
+                <Globe className="h-4 w-4 text-medical" aria-hidden="true" />
                 <span>{t.languagePrompt.changeLanguage}</span>
               </span>
-              <div className="inline-flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+              <div className="inline-flex items-center gap-1 rounded-xl bg-sky-wash p-1">
                 {LANGUAGE_OPTIONS.map((opt) => (
                   <button
                     key={opt.code}
@@ -141,9 +147,9 @@ export default function Navbar({
                       onSelectLanguage(opt.code);
                       setMobileOpen(false);
                     }}
-                    className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                       language === opt.code
-                        ? 'bg-white text-navy shadow-sm'
+                        ? 'bg-white text-medical shadow-sm'
                         : 'text-slate-600'
                     }`}
                   >
@@ -155,9 +161,9 @@ export default function Navbar({
 
             <a
               href={HOSPITAL_CONTACT.phoneHref}
-              className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-soft tabular-nums"
+              className="mt-4 inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-healing px-5 py-3.5 text-base font-bold text-white transition-colors hover:bg-healing-hover tabular-nums"
             >
-              <Phone className="h-4 w-4" aria-hidden="true" />
+              <Phone className="h-5 w-5" aria-hidden="true" />
               <span>
                 {t.nav.callPrefix} {HOSPITAL_CONTACT.phoneDisplay}
               </span>
